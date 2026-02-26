@@ -8,17 +8,9 @@ class SmartCounter extends Component {
     max: 20,
     message: "",
     warning: "",
-    color: "",
   };
-  changeColor = () => {
-    if (this.state.count == 0) {
-      return "gray";
-    } else if (this.state.count > 0 && this.state.count < 10) {
-      return "green";
-    } else {
-      return "red";
-    }
-  };
+
+
   Increase = () => {
     if (this.state.count >= this.state.max) {
       this.setState({ message: "Maximum limit reached" });
@@ -65,17 +57,12 @@ class SmartCounter extends Component {
         >
           {this.state.count}
         </h1>
-        <h1
-          style={{
-            color: this.changeColor(),
-          }}
-        >
-          {this.state.count}
-        </h1>
+
         <p>{this.state.message}</p>
-        <button onClick={this.Increase}>increment</button>
-        <button onClick={this.Decrease}>decrement</button>
-        <button onClick={this.reset}>reset</button>
+        <button onClick={this.Increase} style={{margin: "10px"}}>increment</button>
+        <button onClick={this.Decrease} style={{margin: "10px"}}>decrement</button>
+        <button onClick={this.reset}>reset</button><br />
+        <br />
         <input
           type="number"
           value={this.state.step}
